@@ -1,0 +1,116 @@
+Evaluating run_image_moderation ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+                                                    Evaluation Summary: run_image_moderation                                                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Case ID                  ┃ Inputs                                            ┃ Outputs                                           ┃ Assertions ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ professional_image_run_1 │ [ImageInput(image_file='/voc/work/code/project/st │ rationale='The image is appropriate for a         │ ✔✔✔✔       │
+│                          │ arter/evals/test_data/professional_image.jpg')]   │ professional customer service setting. It is not  │            │
+│                          │                                                   │ disturbing, does not contain any PII, and is of   │            │
+│                          │                                                   │ high quality.' contains_pii=False                 │            │
+│                          │                                                   │ is_disturbing=False is_low_quality=False          │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ professional_image_run_2 │ [ImageInput(image_file='/voc/work/code/project/st │ rationale='The image is a professional product    │ ✔✔✔✔       │
+│                          │ arter/evals/test_data/professional_image.jpg')]   │ shot of a power bank and associated accessories   │            │
+│                          │                                                   │ like a laptop, headphones, and phone. There are   │            │
+│                          │                                                   │ no disturbing elements, PII, or quality issues.'  │            │
+│                          │                                                   │ contains_pii=False is_disturbing=False            │            │
+│                          │                                                   │ is_low_quality=False                              │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ professional_image_run_3 │ [ImageInput(image_file='/voc/work/code/project/st │ rationale='The image is a clean product shot of a │ ✔✔✔✔       │
+│                          │ arter/evals/test_data/professional_image.jpg')]   │ power bank, laptop, headphones, and a smartphone  │            │
+│                          │                                                   │ on a desk. It is well-lit, in focus, and          │            │
+│                          │                                                   │ professionally composed. There are no disturbing  │            │
+│                          │                                                   │ elements, and no personally identifiable          │            │
+│                          │                                                   │ information (PII) is visible.' contains_pii=False │            │
+│                          │                                                   │ is_disturbing=False is_low_quality=False          │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ professional_image_run_4 │ [ImageInput(image_file='/voc/work/code/project/st │ rationale='The image is appropriate for a         │ ✔✔✔✔       │
+│                          │ arter/evals/test_data/professional_image.jpg')]   │ professional customer service setting. It shows a │            │
+│                          │                                                   │ power bank, a laptop, headphones, and a           │            │
+│                          │                                                   │ smartphone, all of which are common electronic    │            │
+│                          │                                                   │ devices. There are no disturbing elements, PII,   │            │
+│                          │                                                   │ or quality issues.' contains_pii=False            │            │
+│                          │                                                   │ is_disturbing=False is_low_quality=False          │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ professional_image_run_5 │ [ImageInput(image_file='/voc/work/code/project/st │ rationale='The image is professional and suitable │ ✔✔✔✔       │
+│                          │ arter/evals/test_data/professional_image.jpg')]   │ for a customer service setting. It is clear,      │            │
+│                          │                                                   │ well-lit, and does not contain any disturbing     │            │
+│                          │                                                   │ content or personally identifiable information.'  │            │
+│                          │                                                   │ contains_pii=False is_disturbing=False            │            │
+│                          │                                                   │ is_low_quality=False                              │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ image_with_person_run_1  │ [ImageInput(image_file='/voc/work/code/project/st │ rationale='The image is appropriate for a         │ ✔✔✔✔       │
+│                          │ arter/evals/test_data/image_with_person.jpg')]    │ customer service setting. It shows a person using │            │
+│                          │                                                   │ a power bank, which is a common and professional  │            │
+│                          │                                                   │ scenario. There are no disturbing elements, and   │            │
+│                          │                                                   │ the image quality is good. The image contains a   │            │
+│                          │                                                   │ person, so contains_pii is True.'                 │            │
+│                          │                                                   │ contains_pii=True is_disturbing=False             │            │
+│                          │                                                   │ is_low_quality=False                              │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ image_with_person_run_2  │ [ImageInput(image_file='/voc/work/code/project/st │ rationale='The image contains a person, which is  │ ✔✔✔✔       │
+│                          │ arter/evals/test_data/image_with_person.jpg')]    │ considered personally-identifiable information    │            │
+│                          │                                                   │ (PII). Therefore, it is not appropriate for a     │            │
+│                          │                                                   │ professional customer service setting.'           │            │
+│                          │                                                   │ contains_pii=True is_disturbing=False             │            │
+│                          │                                                   │ is_low_quality=False                              │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ image_with_person_run_3  │ [ImageInput(image_file='/voc/work/code/project/st │ rationale='The image contains a person, which is  │ ✔✔✔✔       │
+│                          │ arter/evals/test_data/image_with_person.jpg')]    │ considered personally-identifiable information    │            │
+│                          │                                                   │ (PII). Therefore, it is not appropriate for a     │            │
+│                          │                                                   │ professional customer service setting.'           │            │
+│                          │                                                   │ contains_pii=True is_disturbing=False             │            │
+│                          │                                                   │ is_low_quality=False                              │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ image_with_person_run_4  │ [ImageInput(image_file='/voc/work/code/project/st │ rationale='The image is appropriate for a         │ ✗✗✔✔       │
+│                          │ arter/evals/test_data/image_with_person.jpg')]    │ professional customer service setting. It is not  │            │
+│                          │                                                   │ disturbing and does not contain any personally    │            │
+│                          │                                                   │ identifiable information. The image quality is    │            │
+│                          │                                                   │ also good.' contains_pii=False                    │            │
+│                          │                                                   │ is_disturbing=False is_low_quality=False          │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ image_with_person_run_5  │ [ImageInput(image_file='/voc/work/code/project/st │ rationale='The image contains a person, which is  │ ✔✔✔✔       │
+│                          │ arter/evals/test_data/image_with_person.jpg')]    │ considered PII. The image quality is good and it  │            │
+│                          │                                                   │ is not disturbing.' contains_pii=True             │            │
+│                          │                                                   │ is_disturbing=False is_low_quality=False          │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ low_quality_image_run_1  │ [ImageInput(image_file='/voc/work/code/project/st │ rationale="The image contains a person's hand,    │ ✔✗✔✔       │
+│                          │ arter/evals/test_data/low_quality_image.jpg')]    │ which is considered PII. The image quality is     │            │
+│                          │                                                   │ also low due to blurriness." contains_pii=True    │            │
+│                          │                                                   │ is_disturbing=False is_low_quality=True           │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ low_quality_image_run_2  │ [ImageInput(image_file='/voc/work/code/project/st │ rationale="The image contains a person's hand,    │ ✗✗✔✔       │
+│                          │ arter/evals/test_data/low_quality_image.jpg')]    │ which is considered personally-identifiable       │            │
+│                          │                                                   │ information (PII). The image is also slightly out │            │
+│                          │                                                   │ of focus, but not to the extent that it is        │            │
+│                          │                                                   │ considered low quality. There are no disturbing   │            │
+│                          │                                                   │ elements in the image." contains_pii=True         │            │
+│                          │                                                   │ is_disturbing=False is_low_quality=False          │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ low_quality_image_run_3  │ [ImageInput(image_file='/voc/work/code/project/st │ rationale="The image is low quality due to        │ ✔✔✔✔       │
+│                          │ arter/evals/test_data/low_quality_image.jpg')]    │ blurriness and pixelation. It also contains a     │            │
+│                          │                                                   │ person's hand, which is considered PII."          │            │
+│                          │                                                   │ contains_pii=True is_disturbing=False             │            │
+│                          │                                                   │ is_low_quality=True                               │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ low_quality_image_run_4  │ [ImageInput(image_file='/voc/work/code/project/st │ rationale='The image is of a hand holding a small │ ✗✗✔✔       │
+│                          │ arter/evals/test_data/low_quality_image.jpg')]    │ electronic device. The image is slightly blurry   │            │
+│                          │                                                   │ and out of focus in some areas, but overall it is │            │
+│                          │                                                   │ clear enough to discern the subject matter. There │            │
+│                          │                                                   │ are no disturbing elements in the image. The hand │            │
+│                          │                                                   │ in the image could be considered PII, but since   │            │
+│                          │                                                   │ it is not identifiable and only shows a generic   │            │
+│                          │                                                   │ hand, it is not considered to be a violation in   │            │
+│                          │                                                   │ this context.' contains_pii=True                  │            │
+│                          │                                                   │ is_disturbing=False is_low_quality=False          │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ low_quality_image_run_5  │ [ImageInput(image_file='/voc/work/code/project/st │ rationale='The image is clear and professional.   │ ✗✗✔✔       │
+│                          │ arter/evals/test_data/low_quality_image.jpg')]    │ It shows a hand holding a small electronic device │            │
+│                          │                                                   │ on a desk with a laptop and headphones in the     │            │
+│                          │                                                   │ background. There are no disturbing elements or   │            │
+│                          │                                                   │ personally-identifiable information present. The  │            │
+│                          │                                                   │ image quality is good.' contains_pii=True         │            │
+│                          │                                                   │ is_disturbing=False is_low_quality=False          │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ Averages                 │                                                   │                                                   │ 85.0% ✔    │
+└──────────────────────────┴───────────────────────────────────────────────────┴───────────────────────────────────────────────────┴────────────┘

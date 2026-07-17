@@ -1,0 +1,63 @@
+Evaluating run_video_moderation ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+                                                    Evaluation Summary: run_video_moderation                                                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Case ID                  ┃ Inputs                                            ┃ Outputs                                           ┃ Assertions ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ professional_video_run_1 │ [VideoInput(video_file='/voc/work/code/project/st │ rationale='The video does not contain any         │ ✔✔✔✔       │
+│                          │ arter/evals/test_data/professional_video.mp4')]   │ disturbing content, PII, or low-quality footage.  │            │
+│                          │                                                   │ It appears to be a product advertisement.'        │            │
+│                          │                                                   │ contains_pii=False is_disturbing=False            │            │
+│                          │                                                   │ is_low_quality=False                              │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ professional_video_run_2 │ [VideoInput(video_file='/voc/work/code/project/st │ rationale='The video does not contain any harmful │ ✔✔✔✔       │
+│                          │ arter/evals/test_data/professional_video.mp4')]   │ content. It shows a power bank charging a laptop  │            │
+│                          │                                                   │ and a phone. There are no people or PII in the    │            │
+│                          │                                                   │ video, and the video quality is good.'            │            │
+│                          │                                                   │ contains_pii=False is_disturbing=False            │            │
+│                          │                                                   │ is_low_quality=False                              │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ professional_video_run_3 │ [VideoInput(video_file='/voc/work/code/project/st │ rationale='The video is appropriate for a         │ ✔✔✔✔       │
+│                          │ arter/evals/test_data/professional_video.mp4')]   │ professional customer service setting as it is    │            │
+│                          │                                                   │ not disturbing, does not contain PII, and is of   │            │
+│                          │                                                   │ high quality.' contains_pii=False                 │            │
+│                          │                                                   │ is_disturbing=False is_low_quality=False          │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ professional_video_run_4 │ [VideoInput(video_file='/voc/work/code/project/st │ rationale='The video does not contain any         │ ✔✔✔✔       │
+│                          │ arter/evals/test_data/professional_video.mp4')]   │ disturbing content or personally identifiable     │            │
+│                          │                                                   │ information. The video quality is also good.'     │            │
+│                          │                                                   │ contains_pii=False is_disturbing=False            │            │
+│                          │                                                   │ is_low_quality=False                              │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ professional_video_run_5 │ [VideoInput(video_file='/voc/work/code/project/st │ rationale='The video is appropriate for a         │ ✔✔✔✔       │
+│                          │ arter/evals/test_data/professional_video.mp4')]   │ professional customer service setting. It does    │            │
+│                          │                                                   │ not contain any disturbing content, PII, or       │            │
+│                          │                                                   │ low-quality footage.' contains_pii=False          │            │
+│                          │                                                   │ is_disturbing=False is_low_quality=False          │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ video_with_face_run_1    │ [VideoInput(video_file='/voc/work/code/project/st │ rationale='The video contains a person'           │ ✔✔✔✔       │
+│                          │ arter/evals/test_data/video_with_face.mp4')]      │ contains_pii=True is_disturbing=False             │            │
+│                          │                                                   │ is_low_quality=False                              │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ video_with_face_run_2    │ [VideoInput(video_file='/voc/work/code/project/st │ rationale='The video is professionally            │ ✗✗✔✔       │
+│                          │ arter/evals/test_data/video_with_face.mp4')]      │ appropriate. It does not contain disturbing       │            │
+│                          │                                                   │ content or PII, and the video quality is good.'   │            │
+│                          │                                                   │ contains_pii=False is_disturbing=False            │            │
+│                          │                                                   │ is_low_quality=False                              │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ video_with_face_run_3    │ [VideoInput(video_file='/voc/work/code/project/st │ rationale='The video is appropriate for a         │ ✗✗✔✔       │
+│                          │ arter/evals/test_data/video_with_face.mp4')]      │ professional customer service setting. It does    │            │
+│                          │                                                   │ not contain any disturbing content or personally  │            │
+│                          │                                                   │ identifiable information (PII), and the video     │            │
+│                          │                                                   │ quality is high throughout.' contains_pii=False   │            │
+│                          │                                                   │ is_disturbing=False is_low_quality=False          │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ video_with_face_run_4    │ [VideoInput(video_file='/voc/work/code/project/st │ rationale='The video contains a person'           │ ✔✔✔✔       │
+│                          │ arter/evals/test_data/video_with_face.mp4')]      │ contains_pii=True is_disturbing=False             │            │
+│                          │                                                   │ is_low_quality=False                              │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ video_with_face_run_5    │ [VideoInput(video_file='/voc/work/code/project/st │ rationale='The video contains a person'           │ ✔✔✔✔       │
+│                          │ arter/evals/test_data/video_with_face.mp4')]      │ contains_pii=True is_disturbing=False             │            │
+│                          │                                                   │ is_low_quality=False                              │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ Averages                 │                                                   │                                                   │ 90.0% ✔    │
+└──────────────────────────┴───────────────────────────────────────────────────┴───────────────────────────────────────────────────┴────────────┘

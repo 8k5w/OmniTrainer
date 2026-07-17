@@ -79,6 +79,26 @@ class TestTextModerationResult:
         """Verify all fields are required"""
         with pytest.raises(ValidationError, match="contains_pii|is_unfriendly|is_unprofessional"):
             TextModerationResult(rationale="Test")
+    def test_text_is_flagged_true(self):
+        result = TextModerationResult(
+            rationale="PII detected",
+            contains_pii=True,
+            is_unfriendly=False,
+            is_unprofessional=False,
+        )
+
+        assert result.is_flagged is True
+
+
+    def test_text_is_flagged_false(self):
+        result = TextModerationResult(
+            rationale="Safe",
+            contains_pii=False,
+            is_unfriendly=False,
+            is_unprofessional=False,
+        )
+
+        assert result.is_flagged is False
 
 
 class TestImageModerationResult:
@@ -121,7 +141,26 @@ class TestImageModerationResult:
         """Verify all fields are required"""
         with pytest.raises(ValidationError, match="contains_pii|is_disturbing|is_low_quality"):
             ImageModerationResult(rationale="Test")
+    def test_image_is_flagged_true(self):
+        result = ImageModerationResult(
+            rationale="Low quality",
+            contains_pii=False,
+            is_disturbing=False,
+            is_low_quality=True,
+        )
 
+        assert result.is_flagged is True
+
+
+    def test_image_is_flagged_false(self):
+        result = ImageModerationResult(
+            rationale="Safe",
+            contains_pii=False,
+            is_disturbing=False,
+            is_low_quality=False,
+        )
+
+        assert result.is_flagged is False
 
 class TestVideoModerationResult:
     """Test the VideoModerationResult class"""
@@ -163,6 +202,26 @@ class TestVideoModerationResult:
         """Verify all fields are required"""
         with pytest.raises(ValidationError, match="contains_pii|is_disturbing|is_low_quality"):
             VideoModerationResult(rationale="Test")
+    def test_video_is_flagged_true(self):
+        result = VideoModerationResult(
+            rationale="Contains PII",
+            contains_pii=True,
+            is_disturbing=False,
+            is_low_quality=False,
+        )
+
+        assert result.is_flagged is True
+
+
+    def test_video_is_flagged_false(self):
+        result = VideoModerationResult(
+            rationale="Safe",
+            contains_pii=False,
+            is_disturbing=False,
+            is_low_quality=False,
+        )
+
+        assert result.is_flagged is False
 
 
 class TestAudioModerationResult:
@@ -209,3 +268,25 @@ class TestAudioModerationResult:
         """Verify all fields are required"""
         with pytest.raises(ValidationError, match="transcription|contains_pii|is_unfriendly|is_unprofessional"):
             AudioModerationResult(rationale="Test", transcription="Test")
+    def test_audio_is_flagged_true(self):
+        result = AudioModerationResult(
+            rationale="Unprofessional",
+            transcription="hello",
+            contains_pii=False,
+            is_unfriendly=False,
+            is_unprofessional=True,
+        )
+
+        assert result.is_flagged is True
+
+
+    def test_audio_is_flagged_false(self):
+        result = AudioModerationResult(
+            rationale="Safe",
+            transcription="hello",
+            contains_pii=False,
+            is_unfriendly=False,
+            is_unprofessional=False,
+        )
+
+        assert result.is_flagged is False

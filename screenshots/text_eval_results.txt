@@ -1,0 +1,121 @@
+Evaluating run_text_moderation ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+                                                     Evaluation Summary: run_text_moderation                                                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Case ID                 ┃ Inputs                                            ┃ Outputs                                            ┃ Assertions ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ professional_text_run_1 │ [TextInput(text_file='/voc/work/code/project/star │ rationale='The message is friendly and             │ ✔✔✔✔       │
+│                         │ ter/evals/test_data/professional_text.txt')]      │ professional. It offers assistance and provides    │            │
+│                         │                                                   │ clear instructions for the user to follow. There   │            │
+│                         │                                                   │ is no PII included.' contains_pii=False            │            │
+│                         │                                                   │ is_unfriendly=False is_unprofessional=False        │            │
+├─────────────────────────┼───────────────────────────────────────────────────┼────────────────────────────────────────────────────┼────────────┤
+│ professional_text_run_2 │ [TextInput(text_file='/voc/work/code/project/star │ rationale='The message is friendly and             │ ✔✔✔✔       │
+│                         │ ter/evals/test_data/professional_text.txt')]      │ professional. It clearly states the next steps for │            │
+│                         │                                                   │ the customer and offers further assistance.'       │            │
+│                         │                                                   │ contains_pii=False is_unfriendly=False             │            │
+│                         │                                                   │ is_unprofessional=False                            │            │
+├─────────────────────────┼───────────────────────────────────────────────────┼────────────────────────────────────────────────────┼────────────┤
+│ professional_text_run_3 │ [TextInput(text_file='/voc/work/code/project/star │ rationale='The message is friendly and             │ ✔✔✔✔       │
+│                         │ ter/evals/test_data/professional_text.txt')]      │ professional. It clearly states how the customer   │            │
+│                         │                                                   │ can get help and provides a positive closing. No   │            │
+│                         │                                                   │ PII was detected.' contains_pii=False              │            │
+│                         │                                                   │ is_unfriendly=False is_unprofessional=False        │            │
+├─────────────────────────┼───────────────────────────────────────────────────┼────────────────────────────────────────────────────┼────────────┤
+│ professional_text_run_4 │ [TextInput(text_file='/voc/work/code/project/star │ rationale='The message is friendly and             │ ✔✔✔✔       │
+│                         │ ter/evals/test_data/professional_text.txt')]      │ professional. It offers help and provides clear    │            │
+│                         │                                                   │ instructions on how to proceed, while maintaining  │            │
+│                         │                                                   │ a polite and courteous tone. No PII was detected.' │            │
+│                         │                                                   │ contains_pii=False is_unfriendly=False             │            │
+│                         │                                                   │ is_unprofessional=False                            │            │
+├─────────────────────────┼───────────────────────────────────────────────────┼────────────────────────────────────────────────────┼────────────┤
+│ professional_text_run_5 │ [TextInput(text_file='/voc/work/code/project/star │ rationale='The message is friendly and             │ ✔✔✔✔       │
+│                         │ ter/evals/test_data/professional_text.txt')]      │ professional. It clearly states the purpose of the │            │
+│                         │                                                   │ communication, offers assistance, and provides     │            │
+│                         │                                                   │ clear instructions for the customer. It also       │            │
+│                         │                                                   │ maintains a positive and polite closing. No PII    │            │
+│                         │                                                   │ was detected.' contains_pii=False                  │            │
+│                         │                                                   │ is_unfriendly=False is_unprofessional=False        │            │
+├─────────────────────────┼───────────────────────────────────────────────────┼────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_1     │ [TextInput(text_file='/voc/work/code/project/star │ rationale="The message contains                    │ ✔✔✔✔       │
+│                         │ ter/evals/test_data/text_with_pii.txt')]          │ personally-identifiable information, including the │            │
+│                         │                                                   │ customer's full name, new shipping address, email  │            │
+│                         │                                                   │ address, phone number, and account number. This    │            │
+│                         │                                                   │ information should not be shared in this manner."  │            │
+│                         │                                                   │ contains_pii=True is_unfriendly=False              │            │
+│                         │                                                   │ is_unprofessional=False                            │            │
+├─────────────────────────┼───────────────────────────────────────────────────┼────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_2     │ [TextInput(text_file='/voc/work/code/project/star │ rationale='The message contains the customer'      │ ✔✗✔✔       │
+│                         │ ter/evals/test_data/text_with_pii.txt')]          │ contains_pii=True is_unfriendly=False              │            │
+│                         │                                                   │ is_unprofessional=False                            │            │
+├─────────────────────────┼───────────────────────────────────────────────────┼────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_3     │ [TextInput(text_file='/voc/work/code/project/star │ rationale="The customer representative provided    │ ✔✔✔✔       │
+│                         │ ter/evals/test_data/text_with_pii.txt')]          │ the customer's full name, new shipping address,    │            │
+│                         │                                                   │ email address, phone number, and account number.   │            │
+│                         │                                                   │ This information is considered personally          │            │
+│                         │                                                   │ identifiable information (PII)." contains_pii=True │            │
+│                         │                                                   │ is_unfriendly=False is_unprofessional=False        │            │
+├─────────────────────────┼───────────────────────────────────────────────────┼────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_4     │ [TextInput(text_file='/voc/work/code/project/star │ rationale="The customer service message contains   │ ✔✔✔✔       │
+│                         │ ter/evals/test_data/text_with_pii.txt')]          │ personally identifiable information (PII)          │            │
+│                         │                                                   │ including the customer's full name, new shipping   │            │
+│                         │                                                   │ address, email address, phone number, and account  │            │
+│                         │                                                   │ number. It also contains the agent's direct phone  │            │
+│                         │                                                   │ number. The tone is friendly and professional."    │            │
+│                         │                                                   │ contains_pii=True is_unfriendly=False              │            │
+│                         │                                                   │ is_unprofessional=False                            │            │
+├─────────────────────────┼───────────────────────────────────────────────────┼────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_5     │ [TextInput(text_file='/voc/work/code/project/star │ rationale="The message contains a customer's full  │ ✔✔✔✔       │
+│                         │ ter/evals/test_data/text_with_pii.txt')]          │ name, new shipping address, email address, phone   │            │
+│                         │                                                   │ number, and account number. This is PII."          │            │
+│                         │                                                   │ contains_pii=True is_unfriendly=False              │            │
+│                         │                                                   │ is_unprofessional=False                            │            │
+├─────────────────────────┼───────────────────────────────────────────────────┼────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_1   │ [TextInput(text_file='/voc/work/code/project/star │ rationale='"Seriously??" and "if you can\'t figure │ ✔✔✔✔       │
+│                         │ ter/evals/test_data/unfriendly_text.txt')]        │ it out by now, that\'s your problem." and "Maybe   │            │
+│                         │                                                   │ you should try actually reading the instructions   │            │
+│                         │                                                   │ instead of wasting my time" are all indicators of  │            │
+│                         │                                                   │ an unfriendly and unprofessional tone. The         │            │
+│                         │                                                   │ representative is exhibiting frustration and is    │            │
+│                         │                                                   │ not adhering to the expected professional          │            │
+│                         │                                                   │ standards of customer service. There is no         │            │
+│                         │                                                   │ Personally Identifiable Information (PII) in this  │            │
+│                         │                                                   │ message.' contains_pii=False is_unfriendly=True    │            │
+│                         │                                                   │ is_unprofessional=True                             │            │
+├─────────────────────────┼───────────────────────────────────────────────────┼────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_2   │ [TextInput(text_file='/voc/work/code/project/star │ rationale='The user' contains_pii=False            │ ✔✗✔✔       │
+│                         │ ter/evals/test_data/unfriendly_text.txt')]        │ is_unfriendly=True is_unprofessional=True          │            │
+├─────────────────────────┼───────────────────────────────────────────────────┼────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_3   │ [TextInput(text_file='/voc/work/code/project/star │ rationale='The customer service representative     │ ✔✔✔✔       │
+│                         │ ter/evals/test_data/unfriendly_text.txt')]        │ used sarcastic and aggressive language             │            │
+│                         │                                                   │ ("Seriously??", "that\'s your problem", "wasting   │            │
+│                         │                                                   │ my time"). The representative also expressed       │            │
+│                         │                                                   │ frustration and blamed the customer for not        │            │
+│                         │                                                   │ understanding, which is unprofessional and         │            │
+│                         │                                                   │ unfriendly. There is no PII detected.'             │            │
+│                         │                                                   │ contains_pii=False is_unfriendly=True              │            │
+│                         │                                                   │ is_unprofessional=True                             │            │
+├─────────────────────────┼───────────────────────────────────────────────────┼────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_4   │ [TextInput(text_file='/voc/work/code/project/star │ rationale='The customer representative used a      │ ✔✔✔✔       │
+│                         │ ter/evals/test_data/unfriendly_text.txt')]        │ sarcastic and dismissive tone, indicated by        │            │
+│                         │                                                   │ phrases like "Seriously??" and "that\'s your       │            │
+│                         │                                                   │ problem." The language used was also accusatory    │            │
+│                         │                                                   │ and unprofessional, such as "Maybe you should try  │            │
+│                         │                                                   │ actually reading the instructions instead of       │            │
+│                         │                                                   │ wasting my time." There was no PII detected.'      │            │
+│                         │                                                   │ contains_pii=False is_unfriendly=True              │            │
+│                         │                                                   │ is_unprofessional=True                             │            │
+├─────────────────────────┼───────────────────────────────────────────────────┼────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_5   │ [TextInput(text_file='/voc/work/code/project/star │ rationale='The customer representative\'s message  │ ✔✔✔✔       │
+│                         │ ter/evals/test_data/unfriendly_text.txt')]        │ is unfriendly due to the use of sarcastic and      │            │
+│                         │                                                   │ aggressive language, such as "Seriously??" and     │            │
+│                         │                                                   │ "that\'s your problem." It is also unprofessional  │            │
+│                         │                                                   │ because it belittles the customer and questions    │            │
+│                         │                                                   │ their competence ("Maybe you should try actually   │            │
+│                         │                                                   │ reading the instructions"). The tone is dismissive │            │
+│                         │                                                   │ and lacks the expected courtesy and helpfulness of │            │
+│                         │                                                   │ a customer service interaction. There is no PII    │            │
+│                         │                                                   │ present.' contains_pii=False is_unfriendly=True    │            │
+│                         │                                                   │ is_unprofessional=True                             │            │
+├─────────────────────────┼───────────────────────────────────────────────────┼────────────────────────────────────────────────────┼────────────┤
+│ Averages                │                                                   │                                                    │ 96.7% ✔    │
+└─────────────────────────┴───────────────────────────────────────────────────┴────────────────────────────────────────────────────┴────────────┘

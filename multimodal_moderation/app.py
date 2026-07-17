@@ -21,8 +21,13 @@ def main():
 
     signal.signal(signal.SIGINT, signal_handler)
 
-    api_process = subprocess.Popen(["multimodal-moderation-api"])
-    chat_process = subprocess.Popen(["multimodal-moderation-chat"])
+    api_process = subprocess.Popen(
+        [sys.executable, "-m", "multimodal_moderation.fastapi_app"]
+        )
+
+    chat_process = subprocess.Popen(
+        [sys.executable, "-m", "multimodal_moderation.gradio_app"]
+        )
 
     try:
         api_process.wait()

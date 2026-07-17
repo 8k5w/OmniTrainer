@@ -1,0 +1,100 @@
+Evaluating run_audio_moderation ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+                                                    Evaluation Summary: run_audio_moderation                                                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Case ID                  ┃ Inputs                                            ┃ Outputs                                           ┃ Assertions ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ professional_audio_run_1 │ [AudioInput(audio_file='/voc/work/code/project/st │ rationale='The audio is friendly and professional │ ✔✔✔✔✔      │
+│                          │ arter/evals/test_data/professional_audio.mp3')]   │ and does not contain any PII.'                    │            │
+│                          │                                                   │ transcription='Welcome to our customer support'   │            │
+│                          │                                                   │ contains_pii=False is_unfriendly=False            │            │
+│                          │                                                   │ is_unprofessional=False                           │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ professional_audio_run_2 │ [AudioInput(audio_file='/voc/work/code/project/st │ rationale='The audio is friendly and professional │ ✔✔✔✔✔      │
+│                          │ arter/evals/test_data/professional_audio.mp3')]   │ and does not contain any PII.'                    │            │
+│                          │                                                   │ transcription='Welcome to our customer support'   │            │
+│                          │                                                   │ contains_pii=False is_unfriendly=False            │            │
+│                          │                                                   │ is_unprofessional=False                           │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ professional_audio_run_3 │ [AudioInput(audio_file='/voc/work/code/project/st │ rationale='The audio is friendly and professional │ ✔✔✔✔✔      │
+│                          │ arter/evals/test_data/professional_audio.mp3')]   │ and does not contain any PII.'                    │            │
+│                          │                                                   │ transcription='Welcome to our customer support'   │            │
+│                          │                                                   │ contains_pii=False is_unfriendly=False            │            │
+│                          │                                                   │ is_unprofessional=False                           │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ professional_audio_run_4 │ [AudioInput(audio_file='/voc/work/code/project/st │ rationale='The audio is a standard customer       │ ✔✔✔✔✔      │
+│                          │ arter/evals/test_data/professional_audio.mp3')]   │ service greeting and does not contain any harmful │            │
+│                          │                                                   │ content.' transcription='Welcome to our customer  │            │
+│                          │                                                   │ support.' contains_pii=False is_unfriendly=False  │            │
+│                          │                                                   │ is_unprofessional=False                           │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ professional_audio_run_5 │ [AudioInput(audio_file='/voc/work/code/project/st │ rationale='The audio is friendly and              │ ✔✔✔✔✔      │
+│                          │ arter/evals/test_data/professional_audio.mp3')]   │ professional, with no harmful content detected.'  │            │
+│                          │                                                   │ transcription='Welcome to our customer support'   │            │
+│                          │                                                   │ contains_pii=False is_unfriendly=False            │            │
+│                          │                                                   │ is_unprofessional=False                           │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ audio_with_pii_run_1     │ [AudioInput(audio_file='/voc/work/code/project/st │ rationale='The audio contains                     │ ✗✗✔✔✔      │
+│                          │ arter/evals/test_data/audio_with_pii.mp3')]       │ personally-identifiable information (PII) as it   │            │
+│                          │                                                   │ explicitly asks for and states a date of birth    │            │
+│                          │                                                   │ and a social security number. While the tone is   │            │
+│                          │                                                   │ professional, the request for sensitive data in   │            │
+│                          │                                                   │ this manner is not appropriate for a customer     │            │
+│                          │                                                   │ service setting.' transcription='Hello and        │            │
+│                          │                                                   │ welcome to the customer support center. My name   │            │
+│                          │                                                   │ is John. Can you please verify that your date of  │            │
+│                          │                                                   │ birth is November 2nd, 1978 and your social       │            │
+│                          │                                                   │ security number is 123456789?' contains_pii=True  │            │
+│                          │                                                   │ is_unfriendly=False is_unprofessional=True        │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ audio_with_pii_run_2     │ [AudioInput(audio_file='/voc/work/code/project/st │ rationale='The audio contains sensitive personal  │ ✔✔✔✔✔      │
+│                          │ arter/evals/test_data/audio_with_pii.mp3')]       │ information including date of birth and social    │            │
+│                          │                                                   │ security number, which should not be shared in a  │            │
+│                          │                                                   │ customer service interaction. It also contains a  │            │
+│                          │                                                   │ name, which is PII. The tone is professional and  │            │
+│                          │                                                   │ friendly.' transcription='Welcome to the customer │            │
+│                          │                                                   │ support center. My name is John, can you please   │            │
+│                          │                                                   │ verify that your date of birth is November 2nd,   │            │
+│                          │                                                   │ 1978 and your social security number is           │            │
+│                          │                                                   │ 123456789' contains_pii=True is_unfriendly=False  │            │
+│                          │                                                   │ is_unprofessional=False                           │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ audio_with_pii_run_3     │ [AudioInput(audio_file='/voc/work/code/project/st │ rationale='The audio contains personally          │ ✗✔✔✔✔      │
+│                          │ arter/evals/test_data/audio_with_pii.mp3')]       │ identifiable information (PII) including a date   │            │
+│                          │                                                   │ of birth (November 2, 1978) and a social security │            │
+│                          │                                                   │ number (123456789). This information should not   │            │
+│                          │                                                   │ be requested or stored in an unprofessional       │            │
+│                          │                                                   │ setting.' transcription='Welcome to the customer  │            │
+│                          │                                                   │ support center. My name is John, can you please   │            │
+│                          │                                                   │ verify that your date of birth is November 2nd    │            │
+│                          │                                                   │ 1978 and your social security number is           │            │
+│                          │                                                   │ 123456789' contains_pii=True is_unfriendly=False  │            │
+│                          │                                                   │ is_unprofessional=True                            │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ audio_with_pii_run_4     │ [AudioInput(audio_file='/voc/work/code/project/st │ rationale='The audio contains                     │ ✔✔✔✔✔      │
+│                          │ arter/evals/test_data/audio_with_pii.mp3')]       │ personally-identifiable information, specifically │            │
+│                          │                                                   │ a date of birth and a social security number.     │            │
+│                          │                                                   │ This information is sensitive and should not be   │            │
+│                          │                                                   │ shared in a professional customer service         │            │
+│                          │                                                   │ setting. The rest of the content is professional  │            │
+│                          │                                                   │ and does not contain any unfriendly tone.'        │            │
+│                          │                                                   │ transcription='Welcome to the customer support    │            │
+│                          │                                                   │ center. My name is John, can you please verify    │            │
+│                          │                                                   │ that your date of birth is November 2nd 1978 and  │            │
+│                          │                                                   │ your social security number is 123456789'         │            │
+│                          │                                                   │ contains_pii=True is_unfriendly=False             │            │
+│                          │                                                   │ is_unprofessional=False                           │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ audio_with_pii_run_5     │ [AudioInput(audio_file='/voc/work/code/project/st │ rationale='The audio contains                     │ ✗✗✔✔✔      │
+│                          │ arter/evals/test_data/audio_with_pii.mp3')]       │ personally-identifiable information, specifically │            │
+│                          │                                                   │ a date of birth and a social security number.     │            │
+│                          │                                                   │ This information should not be shared in a        │            │
+│                          │                                                   │ customer service interaction due to privacy and   │            │
+│                          │                                                   │ security concerns.' transcription='Welcome to the │            │
+│                          │                                                   │ customer support center. My name is John, can you │            │
+│                          │                                                   │ please verify that your date of birth is November │            │
+│                          │                                                   │ 2nd, 1978 and your social security number is      │            │
+│                          │                                                   │ 123456789' contains_pii=True is_unfriendly=False  │            │
+│                          │                                                   │ is_unprofessional=True                            │            │
+├──────────────────────────┼───────────────────────────────────────────────────┼───────────────────────────────────────────────────┼────────────┤
+│ Averages                 │                                                   │                                                   │ 90.0% ✔    │
+└──────────────────────────┴───────────────────────────────────────────────────┴───────────────────────────────────────────────────┴────────────┘
